@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   AuthUser,
+  CloudInstanceInfo,
   ResolvedNoteProse,
   StartupNotebookPreference,
 } from "@edgeever/shared";
@@ -92,6 +93,8 @@ type WorkspaceRightPaneProps = {
   localDataScope: string;
   authRequired: boolean;
   demoMode: boolean;
+  allowExternalObjectStorage?: boolean;
+  cloud?: CloudInstanceInfo | null;
   user: AuthUser | null;
   isLoggingOut: boolean;
   onLogout: () => void;
@@ -157,6 +160,8 @@ export const WorkspaceRightPane = ({
   localDataScope,
   authRequired,
   demoMode,
+  allowExternalObjectStorage = true,
+  cloud = null,
   user,
   isLoggingOut,
   onLogout,
@@ -321,6 +326,8 @@ export const WorkspaceRightPane = ({
                 isLoggingOut={isLoggingOut}
                 authRequired={authRequired}
                 demoMode={demoMode}
+                allowExternalObjectStorage={allowExternalObjectStorage}
+                cloud={cloud}
                 isOwner={authRequired && user?.role === "owner"}
                 user={user}
                 noteImport={runtime.noteImport}

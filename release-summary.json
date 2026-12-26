@@ -1,67 +1,58 @@
 {
-  "version": "2.74.0",
+  "version": "2.75.2",
   "changes": {
     "en-US": [
-      "Render thumbnail preview cards for video attachments on Android and iOS with native playback.",
-      "Clip full X Articles from the existing Save post to EdgeEver context menu in Web Clipper, preserving titles, covers, inline images, tables, and code blocks. Thanks to @sivdead (#1212).",
-      "Fix an iOS structured table layout issue where wide tables clipped the note detail page and prevented horizontal scrolling.",
-      "Keep blank lines consistent across Markdown round-trips and mobile sync.",
-      "Skip activating desktop-only plugins on Web instead of reporting a recovery error, showing a desktop-only notice.",
-      "Automatically refresh stale cached plugin manifests after host schema upgrades.",
-      "Update EdgeEver AI Memory in the official plugin marketplace to v0.2.3.",
-      "Add a public content disclaimer and abuse report footer to shared notes and notebook sites, along with a policy notice in share dialogs.",
-      "Add AGPL-3.0 open-source license and legal notice sections across all client apps.",
-      "Add default-on zero-PII anonymous daily version and install telemetry (never collecting IPs, accounts, domains, or note content), while keeping self-hosted servers zero-outbound.",
-      "Refine note import entry copy and update the Yuque import source to its official logo.",
-      "Remove extra safe-margin padding from Web, website, and browser extension icons."
+      "Debounce memo list search and update editor search highlights incrementally via ProseMirror plugin state to eliminate typing lag.",
+      "Avoid redundant EditorPane re-renders on selection or transaction updates and throttle repeated desktop resource cache-failure logs. Thanks to @iceyy-y (#1250).",
+      "Reduce Cloudflare D1 reads for MCP shared table pagination, polling, and batch record updates. Thanks to @TMGT (#1236).",
+      "Resolve Windows dsh.cmd shims directly without cmd.exe so DeepSeek Harness CLI is detected and launched reliably on Windows.",
+      "Preserve anti-aliased alpha channels in macOS menu bar tray template icons for sharper rendering on Retina displays.",
+      "Surface actionable guidance when Windows antivirus software blocks the desktop sidecar with EPERM, and update Windows preview documentation.",
+      "Save downloaded Android gallery media into DCIM/EdgeEver and transcode static WebP/AVIF images for broader system gallery compatibility.",
+      "Prevent chunk load errors and tool routes from getting stuck in safe startup mode on Web and Desktop.",
+      "Gate third-party OSS settings UI by instance policy and enforce public sharing and quota checks for built-in publish-image hosting.",
+      "Display the user avatar in the sidebar profile, streamline the account info card, and move the cloud trial purchase entry to the sidebar footer."
     ],
     "zh-CN": [
-      "Android 与 iOS 端支持为视频附件渲染带缩略图的视频预览卡片，点击即可使用原生播放器播放。",
-      "浏览器剪藏扩展支持通过「保存推文到 EdgeEver」右键菜单完整剪藏 X 长文章，保留标题、封面、插图、表格与代码块。感谢 @sivdead（#1212）。",
-      "修复 iOS 端多维表格列宽总和超出屏幕宽度时，笔记详情页被撑宽裁切且无法横向滚动的问题。",
-      "修复各端编辑器在 Markdown 往返转换与移动端同步时，空行反复增删的问题。",
-      "修复网页版加载仅桌面端可用的插件时误报恢复失败的问题，改为跳过激活并提示「仅桌面版可用」。",
-      "修复宿主扩展清单结构升级后，已安装插件的旧缓存清单未及时刷新的问题。",
-      "官方插件市场中的「EdgeEver AI 记忆」插件更新至 v0.2.3。",
-      "公开分享的笔记与笔记本页面新增免责声明与违规内容举报页脚，并在分享弹窗中补充公开内容政策提示。",
-      "全端客户端新增 AGPL-3.0 开源许可与法律声明入口。",
-      "新增默认开启的零 PII 匿名日活与版本分布统计（不采集 IP、账号、域名或笔记内容），自托管服务端保持零外联并由客户端匿名汇总运行环境分类。",
-      "优化笔记导入入口文案，并更换为语雀官方图标。",
-      "移除网页版、官网与浏览器扩展图标中多余的安全留白，使应用图标显示更饱满。"
+      "为笔记列表搜索增加防抖，并将编辑器搜索高亮改为通过 ProseMirror 插件状态增量更新，消除搜索输入卡顿。",
+      "避免选区或事务更新时触发多余的编辑器重渲染，并对桌面端远端资源缓存失败日志进行节流。感谢 @iceyy-y（#1250）。",
+      "优化 MCP 共享多维表格的分页、轮询与批量记录更新查询，大幅降低 Cloudflare D1 读取行数。感谢 @TMGT（#1236）。",
+      "修复 Windows 下仅存在 dsh.cmd 时 DeepSeek Harness CLI 被误报为未安装的问题，并直接解析垫片启动而无需经过 cmd.exe。",
+      "保留 macOS 菜单栏托盘模板图标的抗锯齿透明通道，解决 Retina 屏幕下图标边缘锯齿和发虚问题。",
+      "在 Windows 杀毒软件拦截桌面端本地服务（EPERM）时提供可操作的排查提示，并同步更新 Windows 预览版文档。",
+      "修复 Android 端保存图片和视频至系统相册的路径（保存至 DCIM/EdgeEver），并将静态 WebP/AVIF 图片转码以提升相册兼容性。",
+      "修复 Web 与桌面端因脚本分片加载失败或停留在工具路由时陷入安全启动模式的问题。",
+      "按实例策略与套餐限制控制第三方 OSS 对象存储设置入口，并补全内置公开图床的分享权限与配额校验。",
+      "在侧边栏个人入口展示用户头像、精简账号信息卡片，并将云端试用购买入口移至侧边栏底部。"
     ],
     "ja": [
-      "モバイルアプリで動画添付ファイルのサムネイル付きプレビューカード表示とネイティブ再生に対応しました。",
-      "Web Clipperの「Save post to EdgeEver」メニューからX長文記事の全文（タイトル、カバー、画像、表、コードブロック）をクリップできるようになりました。@sivdead（#1212）に感謝します。",
-      "iOSの多次元テーブルで列幅の合計が画面幅を超える場合に、ノート詳細画面がはみ出して横スクロールできなくなる不具合を修正しました。",
-      "Markdown変換やモバイル同期のたびに空行が増減する不具合を修正しました。",
-      "Web版でデスクトップ専用プラグインの読み込み時にエラーとせず、有効化をスキップしてデスクトップ専用である旨を表示するようにしました。",
-      "ホストのスキーマ更新後に古いプラグインマニフェストキャッシュを自動修復するようにしました。",
-      "公式プラグインマーケットプレイスの「EdgeEver AI Memory」をv0.2.3に更新しました。",
-      "公開共有ノートおよびノートブックサイトに免責事項と違反報告フッターを追加し、共有ダイアログにポリシー案内を表示するようにしました。",
-      "全クライアントにAGPL-3.0オープンソースライセンスと法的表記を追加しました。",
-      "IP・アカウント・ドメイン・ノート内容を一切収集しないゼロPIIの匿名利用統計を追加しました（セルフホストサーバーは外部送信を行いません）。",
-      "ノートインポート画面の文言を改善し、Yuqueの公式ロゴに更新しました。",
-      "Web版・公式サイト・ブラウザ拡張機能のアイコンから不要な余白を取り除きました。"
+      "メモ一覧の検索にデバウンスを導入し、エディターの検索ハイライトを ProseMirror プラグイン状態で差分更新するようにして入力時のカクつきを解消しました。",
+      "選択変更やトランザクション更新時の不要なエディター再描画を防ぎ、デスクトップ版のリソースキャッシュ失敗ログをスロットリングしました。@iceyy-y（#1250）に感謝します。",
+      "MCP 共有テーブルのページネーション・ポーリング・一括レコード更新における Cloudflare D1 の読み取り数を大幅に削減しました。@TMGT（#1236）に感謝します。",
+      "Windows で dsh.cmd のみが存在する場合に DeepSeek Harness CLI が未インストールと誤判定される問題を修正し、cmd.exe を介さず直接起動できるようにしました。",
+      "macOS メニューバーのトレイテンプレートアイコンでアンチエイリアス付きアルファチャンネルを保持し、Retina ディスプレイでの表示を鮮明にしました。",
+      "Windows のセキュリティソフトによりデスクトップのサイドカー起動が EPERM でブロックされた場合に具体的な対処案内を表示し、Windows プレビュー版ドキュメントを更新しました。",
+      "Android でダウンロードした画像・動画を DCIM/EdgeEver に保存するようにし、静止 WebP/AVIF 画像を変換してシステムギャラリーとの互換性を改善しました。",
+      "Web およびデスクトップ版でチャンク読み込みエラーやツールルート滞在時にセーフ起動モードから抜け出せなくなる問題を修正しました。",
+      "インスタンスポリシーとプランに応じてサードパーティ OSS 設定 UI を制御し、内蔵公開画像ホスティングの共有権限およびクォータ検証を強化しました。",
+      "サイドバーのプロフィールにユーザーアバターを表示し、アカウント情報カードを整理するとともに、クラウド試用の購入リンクをサイドバー下部へ移動しました。"
     ]
   },
   "appStoreChanges": {
     "en-US": [
-      "Render thumbnail preview cards for video attachments with native video playback.",
-      "Fix a structured table layout issue where wide tables clipped the note detail page and prevented horizontal scrolling.",
-      "Keep blank lines consistent across Markdown round-trips and sync.",
-      "Add AGPL-3.0 open-source license and legal notices in Settings, along with zero-PII anonymous version telemetry."
+      "Improve note search and editor responsiveness by reducing redundant re-renders and incremental search highlighting.",
+      "Reduce database reads for MCP shared table operations and refine storage and sharing policy checks.",
+      "Refine account profile display and improve overall stability."
     ],
     "zh-CN": [
-      "支持为视频附件渲染带缩略图的视频预览卡片，点击即可使用原生播放器播放。",
-      "修复多维表格列宽总和超出屏幕宽度时，笔记详情页被撑宽裁切且无法横向滚动的问题。",
-      "修复 Markdown 往返转换与同步时，空行反复增删的问题。",
-      "设置页新增 AGPL-3.0 开源许可与法律声明入口，并加入不采集个人数据的零 PII 匿名版本统计。"
+      "优化笔记搜索与编辑器响应速度，减少多余重渲染并采用增量搜索高亮。",
+      "优化 MCP 共享多维表格查询性能，并完善存储与分享策略校验。",
+      "优化账号资料展示并提升整体稳定性。"
     ],
     "ja": [
-      "動画添付ファイルのサムネイル付きプレビューカード表示とネイティブ再生に対応しました。",
-      "多次元テーブルで列幅の合計が画面幅を超える場合に、ノート詳細画面がはみ出して横スクロールできなくなる不具合を修正しました。",
-      "Markdown変換や同期のたびに空行が増減する不具合を修正しました。",
-      "設定にAGPL-3.0オープンソースライセンスと法的表記を追加し、個人情報を収集しないゼロPIIの匿名バージョン統計を導入しました。"
+      "不要な再描画の削減と検索ハイライトの差分更新により、メモ検索およびエディターの応答性を改善しました。",
+      "MCP 共有テーブル操作のデータベース読み取りを削減し、ストレージおよび共有ポリシーの検証を改善しました。",
+      "アカウントプロフィールの表示を改善し、全体的な安定性を向上させました。"
     ]
   }
 }
